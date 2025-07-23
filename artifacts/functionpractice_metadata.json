@@ -1,0 +1,59 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "add",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"functions_practice.sol": "functionpractice"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"functions_practice.sol": {
+			"keccak256": "0xe5ecde1db59e81348809ac359b16c81fa78b503febbbb67ed32c16d6190fb718",
+			"license": "GPL-3.0",
+			"urls": [
+				"bzz-raw://f95726d7abb59b50afcbac8db14fd171327b49b322228c33d0fd5345b69c0c82",
+				"dweb:/ipfs/QmYEb3DYMuw749ryEVH7ja8uwrRJNcxeBH5aNLox62pUY2"
+			]
+		}
+	},
+	"version": 1
+}

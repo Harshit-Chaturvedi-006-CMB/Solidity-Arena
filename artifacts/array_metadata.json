@@ -1,0 +1,59 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "print",
+				"outputs": [
+					{
+						"internalType": "string[]",
+						"name": "",
+						"type": "string[]"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"learnArrays.sol": "array"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"learnArrays.sol": {
+			"keccak256": "0x3c6a23c1e8fd5cdc3253dae24615e4f9cff21ffb065b4bd29263b2a96839ec80",
+			"license": "GPL-3.0",
+			"urls": [
+				"bzz-raw://a38b970096b08bf6dc1d8214454fbf8ae4dc9d5532bebabe1f20870391b3d6ae",
+				"dweb:/ipfs/QmNeZGj9iLRq9NHvVShjMK9LFyZx1oZixFnFWhNQtQXWGG"
+			]
+		}
+	},
+	"version": 1
+}

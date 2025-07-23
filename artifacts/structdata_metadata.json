@@ -1,0 +1,105 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "u",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "d",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "b",
+						"type": "uint256"
+					}
+				],
+				"name": "setMovie",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "test",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "name",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "Director",
+								"type": "string"
+							},
+							{
+								"internalType": "uint256",
+								"name": "before",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct structdata.Movie",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"learnStruct.sol": "structdata"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"learnStruct.sol": {
+			"keccak256": "0x3e555f9ad231e9c3f052a4899a042c10ecd64a91e6b2ebd9b55f6b92bc28f82b",
+			"license": "GPL-3.0",
+			"urls": [
+				"bzz-raw://c3f70d7d6b46f2fe57278175a3c01ec76ed822eb5a5555e99e791a6bbb3eaadd",
+				"dweb:/ipfs/QmYUkkUw5G2AkZ6DMikfK6P4xye3LPLUumfFXz44yLsr7g"
+			]
+		}
+	},
+	"version": 1
+}

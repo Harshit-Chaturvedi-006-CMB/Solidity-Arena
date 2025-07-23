@@ -1,0 +1,2997 @@
+{
+	"id": "ddbcbb8367b8f37ae1ef2ac8a5448643",
+	"_format": "hh-sol-build-info-1",
+	"solcVersion": "0.8.30",
+	"solcLongVersion": "0.8.30+commit.73712a01",
+	"input": {
+		"language": "Solidity",
+		"sources": {
+			"enum.sol": {
+				"content": "// SPDX-License-Identifier: GPL-3.0\r\npragma solidity >=0.8.2 <0.9.0;\r\n\r\ncontract enumPractice{\r\n enum shirts{Red,blue,white}\r\n shirts option;\r\n shirts constant defaultoption = shirts.blue;\r\n\r\n function setWhite() public{\r\n    option = shirts.white;\r\n\r\n }\r\n\r\n function getChoice() public view returns(shirts){\r\n    return option;\r\n }\r\n\r\n function getDefaultOption() public pure returns(shirts){\r\n    return defaultoption;\r\n }\r\n\r\n}"
+			}
+		},
+		"settings": {
+			"optimizer": {
+				"enabled": false,
+				"runs": 200
+			},
+			"outputSelection": {
+				"*": {
+					"": [
+						"ast"
+					],
+					"*": [
+						"abi",
+						"metadata",
+						"devdoc",
+						"userdoc",
+						"storageLayout",
+						"evm.legacyAssembly",
+						"evm.bytecode",
+						"evm.deployedBytecode",
+						"evm.methodIdentifiers",
+						"evm.gasEstimates",
+						"evm.assembly"
+					]
+				}
+			},
+			"remappings": []
+		}
+	},
+	"output": {
+		"contracts": {
+			"enum.sol": {
+				"enumPractice": {
+					"abi": [
+						{
+							"inputs": [],
+							"name": "getChoice",
+							"outputs": [
+								{
+									"internalType": "enum enumPractice.shirts",
+									"name": "",
+									"type": "uint8"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "getDefaultOption",
+							"outputs": [
+								{
+									"internalType": "enum enumPractice.shirts",
+									"name": "",
+									"type": "uint8"
+								}
+							],
+							"stateMutability": "pure",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "setWhite",
+							"outputs": [],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						}
+					],
+					"devdoc": {
+						"kind": "dev",
+						"methods": {},
+						"version": 1
+					},
+					"evm": {
+						"assembly": "    /* \"enum.sol\":72:429  contract enumPractice{... */\n  mstore(0x40, 0x80)\n  callvalue\n  dup1\n  iszero\n  tag_1\n  jumpi\n  revert(0x00, 0x00)\ntag_1:\n  pop\n  dataSize(sub_0)\n  dup1\n  dataOffset(sub_0)\n  0x00\n  codecopy\n  0x00\n  return\nstop\n\nsub_0: assembly {\n        /* \"enum.sol\":72:429  contract enumPractice{... */\n      mstore(0x40, 0x80)\n      callvalue\n      dup1\n      iszero\n      tag_1\n      jumpi\n      revert(0x00, 0x00)\n    tag_1:\n      pop\n      jumpi(tag_2, lt(calldatasize, 0x04))\n      shr(0xe0, calldataload(0x00))\n      dup1\n      0x67cb61b6\n      eq\n      tag_3\n      jumpi\n      dup1\n      0x7e10e9d1\n      eq\n      tag_4\n      jumpi\n      dup1\n      0xb8ce40e3\n      eq\n      tag_5\n      jumpi\n    tag_2:\n      revert(0x00, 0x00)\n        /* \"enum.sol\":259:332  function getChoice() public view returns(shirts){... */\n    tag_3:\n      tag_6\n      tag_7\n      jump\t// in\n    tag_6:\n      mload(0x40)\n      tag_8\n      swap2\n      swap1\n      tag_9\n      jump\t// in\n    tag_8:\n      mload(0x40)\n      dup1\n      swap2\n      sub\n      swap1\n      return\n        /* \"enum.sol\":193:254  function setWhite() public{... */\n    tag_4:\n      tag_10\n      tag_11\n      jump\t// in\n    tag_10:\n      stop\n        /* \"enum.sol\":337:424  function getDefaultOption() public pure returns(shirts){... */\n    tag_5:\n      tag_12\n      tag_13\n      jump\t// in\n    tag_12:\n      mload(0x40)\n      tag_14\n      swap2\n      swap1\n      tag_9\n      jump\t// in\n    tag_14:\n      mload(0x40)\n      dup1\n      swap2\n      sub\n      swap1\n      return\n        /* \"enum.sol\":259:332  function getChoice() public view returns(shirts){... */\n    tag_7:\n        /* \"enum.sol\":300:306  shirts */\n      0x00\n        /* \"enum.sol\":321:327  option */\n      0x00\n      0x00\n      swap1\n      sload\n      swap1\n      0x0100\n      exp\n      swap1\n      div\n      0xff\n      and\n        /* \"enum.sol\":314:327  return option */\n      swap1\n      pop\n        /* \"enum.sol\":259:332  function getChoice() public view returns(shirts){... */\n      swap1\n      jump\t// out\n        /* \"enum.sol\":193:254  function setWhite() public{... */\n    tag_11:\n        /* \"enum.sol\":235:247  shirts.white */\n      0x02\n        /* \"enum.sol\":226:232  option */\n      0x00\n      0x00\n        /* \"enum.sol\":226:247  option = shirts.white */\n      0x0100\n      exp\n      dup2\n      sload\n      dup2\n      0xff\n      mul\n      not\n      and\n      swap1\n      dup4\n      0x02\n      dup2\n      gt\n      iszero\n      tag_17\n      jumpi\n      tag_18\n      tag_19\n      jump\t// in\n    tag_18:\n    tag_17:\n      mul\n      or\n      swap1\n      sstore\n      pop\n        /* \"enum.sol\":193:254  function setWhite() public{... */\n      jump\t// out\n        /* \"enum.sol\":337:424  function getDefaultOption() public pure returns(shirts){... */\n    tag_13:\n        /* \"enum.sol\":385:391  shirts */\n      0x00\n        /* \"enum.sol\":176:187  shirts.blue */\n      0x01\n        /* \"enum.sol\":399:419  return defaultoption */\n      swap1\n      pop\n        /* \"enum.sol\":337:424  function getDefaultOption() public pure returns(shirts){... */\n      swap1\n      jump\t// out\n        /* \"#utility.yul\":7:187   */\n    tag_19:\n        /* \"#utility.yul\":55:132   */\n      0x4e487b7100000000000000000000000000000000000000000000000000000000\n        /* \"#utility.yul\":52:53   */\n      0x00\n        /* \"#utility.yul\":45:133   */\n      mstore\n        /* \"#utility.yul\":152:156   */\n      0x21\n        /* \"#utility.yul\":149:150   */\n      0x04\n        /* \"#utility.yul\":142:157   */\n      mstore\n        /* \"#utility.yul\":176:180   */\n      0x24\n        /* \"#utility.yul\":173:174   */\n      0x00\n        /* \"#utility.yul\":166:181   */\n      revert\n        /* \"#utility.yul\":193:306   */\n    tag_21:\n        /* \"#utility.yul\":274:275   */\n      0x03\n        /* \"#utility.yul\":267:272   */\n      dup2\n        /* \"#utility.yul\":264:276   */\n      lt\n        /* \"#utility.yul\":254:300   */\n      tag_28\n      jumpi\n        /* \"#utility.yul\":280:298   */\n      tag_29\n      tag_19\n      jump\t// in\n    tag_29:\n        /* \"#utility.yul\":254:300   */\n    tag_28:\n        /* \"#utility.yul\":193:306   */\n      pop\n      jump\t// out\n        /* \"#utility.yul\":312:439   */\n    tag_22:\n        /* \"#utility.yul\":357:364   */\n      0x00\n        /* \"#utility.yul\":386:391   */\n      dup2\n        /* \"#utility.yul\":375:391   */\n      swap1\n      pop\n        /* \"#utility.yul\":392:433   */\n      tag_31\n        /* \"#utility.yul\":427:432   */\n      dup3\n        /* \"#utility.yul\":392:433   */\n      tag_21\n      jump\t// in\n    tag_31:\n        /* \"#utility.yul\":312:439   */\n      swap2\n      swap1\n      pop\n      jump\t// out\n        /* \"#utility.yul\":445:572   */\n    tag_23:\n        /* \"#utility.yul\":501:510   */\n      0x00\n        /* \"#utility.yul\":534:566   */\n      tag_33\n        /* \"#utility.yul\":560:565   */\n      dup3\n        /* \"#utility.yul\":534:566   */\n      tag_22\n      jump\t// in\n    tag_33:\n        /* \"#utility.yul\":521:566   */\n      swap1\n      pop\n        /* \"#utility.yul\":445:572   */\n      swap2\n      swap1\n      pop\n      jump\t// out\n        /* \"#utility.yul\":578:721   */\n    tag_24:\n        /* \"#utility.yul\":671:714   */\n      tag_35\n        /* \"#utility.yul\":708:713   */\n      dup2\n        /* \"#utility.yul\":671:714   */\n      tag_23\n      jump\t// in\n    tag_35:\n        /* \"#utility.yul\":666:669   */\n      dup3\n        /* \"#utility.yul\":659:715   */\n      mstore\n        /* \"#utility.yul\":578:721   */\n      pop\n      pop\n      jump\t// out\n        /* \"#utility.yul\":727:961   */\n    tag_9:\n        /* \"#utility.yul\":826:830   */\n      0x00\n        /* \"#utility.yul\":864:866   */\n      0x20\n        /* \"#utility.yul\":853:862   */\n      dup3\n        /* \"#utility.yul\":849:867   */\n      add\n        /* \"#utility.yul\":841:867   */\n      swap1\n      pop\n        /* \"#utility.yul\":877:954   */\n      tag_37\n        /* \"#utility.yul\":951:952   */\n      0x00\n        /* \"#utility.yul\":940:949   */\n      dup4\n        /* \"#utility.yul\":936:953   */\n      add\n        /* \"#utility.yul\":927:933   */\n      dup5\n        /* \"#utility.yul\":877:954   */\n      tag_24\n      jump\t// in\n    tag_37:\n        /* \"#utility.yul\":727:961   */\n      swap3\n      swap2\n      pop\n      pop\n      jump\t// out\n\n    auxdata: 0xa264697066735822122004cc90dc91b5251c25b46ddf8a8fcfb9ba3df0514c1d8f190f6e4f688e6de56764736f6c634300081e0033\n}\n",
+						"bytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"linkReferences": {},
+							"object": "6080604052348015600e575f5ffd5b506101928061001c5f395ff3fe608060405234801561000f575f5ffd5b506004361061003f575f3560e01c806367cb61b6146100435780637e10e9d114610061578063b8ce40e31461006b575b5f5ffd5b61004b610089565b6040516100589190610143565b60405180910390f35b61006961009d565b005b6100736100c8565b6040516100809190610143565b60405180910390f35b5f5f5f9054906101000a900460ff16905090565b60025f5f6101000a81548160ff021916908360028111156100c1576100c06100d0565b5b0217905550565b5f6001905090565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52602160045260245ffd5b6003811061010e5761010d6100d0565b5b50565b5f81905061011e826100fd565b919050565b5f61012d82610111565b9050919050565b61013d81610123565b82525050565b5f6020820190506101565f830184610134565b9291505056fea264697066735822122004cc90dc91b5251c25b46ddf8a8fcfb9ba3df0514c1d8f190f6e4f688e6de56764736f6c634300081e0033",
+							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xE JUMPI PUSH0 PUSH0 REVERT JUMPDEST POP PUSH2 0x192 DUP1 PUSH2 0x1C PUSH0 CODECOPY PUSH0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0xF JUMPI PUSH0 PUSH0 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH2 0x3F JUMPI PUSH0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x67CB61B6 EQ PUSH2 0x43 JUMPI DUP1 PUSH4 0x7E10E9D1 EQ PUSH2 0x61 JUMPI DUP1 PUSH4 0xB8CE40E3 EQ PUSH2 0x6B JUMPI JUMPDEST PUSH0 PUSH0 REVERT JUMPDEST PUSH2 0x4B PUSH2 0x89 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x58 SWAP2 SWAP1 PUSH2 0x143 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x69 PUSH2 0x9D JUMP JUMPDEST STOP JUMPDEST PUSH2 0x73 PUSH2 0xC8 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x80 SWAP2 SWAP1 PUSH2 0x143 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH0 PUSH0 PUSH0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND SWAP1 POP SWAP1 JUMP JUMPDEST PUSH1 0x2 PUSH0 PUSH0 PUSH2 0x100 EXP DUP2 SLOAD DUP2 PUSH1 0xFF MUL NOT AND SWAP1 DUP4 PUSH1 0x2 DUP2 GT ISZERO PUSH2 0xC1 JUMPI PUSH2 0xC0 PUSH2 0xD0 JUMP JUMPDEST JUMPDEST MUL OR SWAP1 SSTORE POP JUMP JUMPDEST PUSH0 PUSH1 0x1 SWAP1 POP SWAP1 JUMP JUMPDEST PUSH32 0x4E487B7100000000000000000000000000000000000000000000000000000000 PUSH0 MSTORE PUSH1 0x21 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH0 REVERT JUMPDEST PUSH1 0x3 DUP2 LT PUSH2 0x10E JUMPI PUSH2 0x10D PUSH2 0xD0 JUMP JUMPDEST JUMPDEST POP JUMP JUMPDEST PUSH0 DUP2 SWAP1 POP PUSH2 0x11E DUP3 PUSH2 0xFD JUMP JUMPDEST SWAP2 SWAP1 POP JUMP JUMPDEST PUSH0 PUSH2 0x12D DUP3 PUSH2 0x111 JUMP JUMPDEST SWAP1 POP SWAP2 SWAP1 POP JUMP JUMPDEST PUSH2 0x13D DUP2 PUSH2 0x123 JUMP JUMPDEST DUP3 MSTORE POP POP JUMP JUMPDEST PUSH0 PUSH1 0x20 DUP3 ADD SWAP1 POP PUSH2 0x156 PUSH0 DUP4 ADD DUP5 PUSH2 0x134 JUMP JUMPDEST SWAP3 SWAP2 POP POP JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 DIV 0xCC SWAP1 0xDC SWAP2 0xB5 0x25 SHR 0x25 0xB4 PUSH14 0xDF8A8FCFB9BA3DF0514C1D8F190F PUSH15 0x4F688E6DE56764736F6C634300081E STOP CALLER ",
+							"sourceMap": "72:357:0:-:0;;;;;;;;;;;;;;;;;;;"
+						},
+						"deployedBytecode": {
+							"functionDebugData": {
+								"@getChoice_31": {
+									"entryPoint": 137,
+									"id": 31,
+									"parameterSlots": 0,
+									"returnSlots": 1
+								},
+								"@getDefaultOption_40": {
+									"entryPoint": 200,
+									"id": 40,
+									"parameterSlots": 0,
+									"returnSlots": 1
+								},
+								"@setWhite_22": {
+									"entryPoint": 157,
+									"id": 22,
+									"parameterSlots": 0,
+									"returnSlots": 0
+								},
+								"abi_encode_t_enum$_shirts_$5_to_t_uint8_fromStack": {
+									"entryPoint": 308,
+									"id": null,
+									"parameterSlots": 2,
+									"returnSlots": 0
+								},
+								"abi_encode_tuple_t_enum$_shirts_$5__to_t_uint8__fromStack_reversed": {
+									"entryPoint": 323,
+									"id": null,
+									"parameterSlots": 2,
+									"returnSlots": 1
+								},
+								"cleanup_t_enum$_shirts_$5": {
+									"entryPoint": 273,
+									"id": null,
+									"parameterSlots": 1,
+									"returnSlots": 1
+								},
+								"convert_t_enum$_shirts_$5_to_t_uint8": {
+									"entryPoint": 291,
+									"id": null,
+									"parameterSlots": 1,
+									"returnSlots": 1
+								},
+								"panic_error_0x21": {
+									"entryPoint": 208,
+									"id": null,
+									"parameterSlots": 0,
+									"returnSlots": 0
+								},
+								"validator_assert_t_enum$_shirts_$5": {
+									"entryPoint": 253,
+									"id": null,
+									"parameterSlots": 1,
+									"returnSlots": 0
+								}
+							},
+							"generatedSources": [
+								{
+									"ast": {
+										"nativeSrc": "0:964:1",
+										"nodeType": "YulBlock",
+										"src": "0:964:1",
+										"statements": [
+											{
+												"body": {
+													"nativeSrc": "35:152:1",
+													"nodeType": "YulBlock",
+													"src": "35:152:1",
+													"statements": [
+														{
+															"expression": {
+																"arguments": [
+																	{
+																		"kind": "number",
+																		"nativeSrc": "52:1:1",
+																		"nodeType": "YulLiteral",
+																		"src": "52:1:1",
+																		"type": "",
+																		"value": "0"
+																	},
+																	{
+																		"kind": "number",
+																		"nativeSrc": "55:77:1",
+																		"nodeType": "YulLiteral",
+																		"src": "55:77:1",
+																		"type": "",
+																		"value": "35408467139433450592217433187231851964531694900788300625387963629091585785856"
+																	}
+																],
+																"functionName": {
+																	"name": "mstore",
+																	"nativeSrc": "45:6:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "45:6:1"
+																},
+																"nativeSrc": "45:88:1",
+																"nodeType": "YulFunctionCall",
+																"src": "45:88:1"
+															},
+															"nativeSrc": "45:88:1",
+															"nodeType": "YulExpressionStatement",
+															"src": "45:88:1"
+														},
+														{
+															"expression": {
+																"arguments": [
+																	{
+																		"kind": "number",
+																		"nativeSrc": "149:1:1",
+																		"nodeType": "YulLiteral",
+																		"src": "149:1:1",
+																		"type": "",
+																		"value": "4"
+																	},
+																	{
+																		"kind": "number",
+																		"nativeSrc": "152:4:1",
+																		"nodeType": "YulLiteral",
+																		"src": "152:4:1",
+																		"type": "",
+																		"value": "0x21"
+																	}
+																],
+																"functionName": {
+																	"name": "mstore",
+																	"nativeSrc": "142:6:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "142:6:1"
+																},
+																"nativeSrc": "142:15:1",
+																"nodeType": "YulFunctionCall",
+																"src": "142:15:1"
+															},
+															"nativeSrc": "142:15:1",
+															"nodeType": "YulExpressionStatement",
+															"src": "142:15:1"
+														},
+														{
+															"expression": {
+																"arguments": [
+																	{
+																		"kind": "number",
+																		"nativeSrc": "173:1:1",
+																		"nodeType": "YulLiteral",
+																		"src": "173:1:1",
+																		"type": "",
+																		"value": "0"
+																	},
+																	{
+																		"kind": "number",
+																		"nativeSrc": "176:4:1",
+																		"nodeType": "YulLiteral",
+																		"src": "176:4:1",
+																		"type": "",
+																		"value": "0x24"
+																	}
+																],
+																"functionName": {
+																	"name": "revert",
+																	"nativeSrc": "166:6:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "166:6:1"
+																},
+																"nativeSrc": "166:15:1",
+																"nodeType": "YulFunctionCall",
+																"src": "166:15:1"
+															},
+															"nativeSrc": "166:15:1",
+															"nodeType": "YulExpressionStatement",
+															"src": "166:15:1"
+														}
+													]
+												},
+												"name": "panic_error_0x21",
+												"nativeSrc": "7:180:1",
+												"nodeType": "YulFunctionDefinition",
+												"src": "7:180:1"
+											},
+											{
+												"body": {
+													"nativeSrc": "244:62:1",
+													"nodeType": "YulBlock",
+													"src": "244:62:1",
+													"statements": [
+														{
+															"body": {
+																"nativeSrc": "278:22:1",
+																"nodeType": "YulBlock",
+																"src": "278:22:1",
+																"statements": [
+																	{
+																		"expression": {
+																			"arguments": [],
+																			"functionName": {
+																				"name": "panic_error_0x21",
+																				"nativeSrc": "280:16:1",
+																				"nodeType": "YulIdentifier",
+																				"src": "280:16:1"
+																			},
+																			"nativeSrc": "280:18:1",
+																			"nodeType": "YulFunctionCall",
+																			"src": "280:18:1"
+																		},
+																		"nativeSrc": "280:18:1",
+																		"nodeType": "YulExpressionStatement",
+																		"src": "280:18:1"
+																	}
+																]
+															},
+															"condition": {
+																"arguments": [
+																	{
+																		"arguments": [
+																			{
+																				"name": "value",
+																				"nativeSrc": "267:5:1",
+																				"nodeType": "YulIdentifier",
+																				"src": "267:5:1"
+																			},
+																			{
+																				"kind": "number",
+																				"nativeSrc": "274:1:1",
+																				"nodeType": "YulLiteral",
+																				"src": "274:1:1",
+																				"type": "",
+																				"value": "3"
+																			}
+																		],
+																		"functionName": {
+																			"name": "lt",
+																			"nativeSrc": "264:2:1",
+																			"nodeType": "YulIdentifier",
+																			"src": "264:2:1"
+																		},
+																		"nativeSrc": "264:12:1",
+																		"nodeType": "YulFunctionCall",
+																		"src": "264:12:1"
+																	}
+																],
+																"functionName": {
+																	"name": "iszero",
+																	"nativeSrc": "257:6:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "257:6:1"
+																},
+																"nativeSrc": "257:20:1",
+																"nodeType": "YulFunctionCall",
+																"src": "257:20:1"
+															},
+															"nativeSrc": "254:46:1",
+															"nodeType": "YulIf",
+															"src": "254:46:1"
+														}
+													]
+												},
+												"name": "validator_assert_t_enum$_shirts_$5",
+												"nativeSrc": "193:113:1",
+												"nodeType": "YulFunctionDefinition",
+												"parameters": [
+													{
+														"name": "value",
+														"nativeSrc": "237:5:1",
+														"nodeType": "YulTypedName",
+														"src": "237:5:1",
+														"type": ""
+													}
+												],
+												"src": "193:113:1"
+											},
+											{
+												"body": {
+													"nativeSrc": "365:74:1",
+													"nodeType": "YulBlock",
+													"src": "365:74:1",
+													"statements": [
+														{
+															"nativeSrc": "375:16:1",
+															"nodeType": "YulAssignment",
+															"src": "375:16:1",
+															"value": {
+																"name": "value",
+																"nativeSrc": "386:5:1",
+																"nodeType": "YulIdentifier",
+																"src": "386:5:1"
+															},
+															"variableNames": [
+																{
+																	"name": "cleaned",
+																	"nativeSrc": "375:7:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "375:7:1"
+																}
+															]
+														},
+														{
+															"expression": {
+																"arguments": [
+																	{
+																		"name": "value",
+																		"nativeSrc": "427:5:1",
+																		"nodeType": "YulIdentifier",
+																		"src": "427:5:1"
+																	}
+																],
+																"functionName": {
+																	"name": "validator_assert_t_enum$_shirts_$5",
+																	"nativeSrc": "392:34:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "392:34:1"
+																},
+																"nativeSrc": "392:41:1",
+																"nodeType": "YulFunctionCall",
+																"src": "392:41:1"
+															},
+															"nativeSrc": "392:41:1",
+															"nodeType": "YulExpressionStatement",
+															"src": "392:41:1"
+														}
+													]
+												},
+												"name": "cleanup_t_enum$_shirts_$5",
+												"nativeSrc": "312:127:1",
+												"nodeType": "YulFunctionDefinition",
+												"parameters": [
+													{
+														"name": "value",
+														"nativeSrc": "347:5:1",
+														"nodeType": "YulTypedName",
+														"src": "347:5:1",
+														"type": ""
+													}
+												],
+												"returnVariables": [
+													{
+														"name": "cleaned",
+														"nativeSrc": "357:7:1",
+														"nodeType": "YulTypedName",
+														"src": "357:7:1",
+														"type": ""
+													}
+												],
+												"src": "312:127:1"
+											},
+											{
+												"body": {
+													"nativeSrc": "511:61:1",
+													"nodeType": "YulBlock",
+													"src": "511:61:1",
+													"statements": [
+														{
+															"nativeSrc": "521:45:1",
+															"nodeType": "YulAssignment",
+															"src": "521:45:1",
+															"value": {
+																"arguments": [
+																	{
+																		"name": "value",
+																		"nativeSrc": "560:5:1",
+																		"nodeType": "YulIdentifier",
+																		"src": "560:5:1"
+																	}
+																],
+																"functionName": {
+																	"name": "cleanup_t_enum$_shirts_$5",
+																	"nativeSrc": "534:25:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "534:25:1"
+																},
+																"nativeSrc": "534:32:1",
+																"nodeType": "YulFunctionCall",
+																"src": "534:32:1"
+															},
+															"variableNames": [
+																{
+																	"name": "converted",
+																	"nativeSrc": "521:9:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "521:9:1"
+																}
+															]
+														}
+													]
+												},
+												"name": "convert_t_enum$_shirts_$5_to_t_uint8",
+												"nativeSrc": "445:127:1",
+												"nodeType": "YulFunctionDefinition",
+												"parameters": [
+													{
+														"name": "value",
+														"nativeSrc": "491:5:1",
+														"nodeType": "YulTypedName",
+														"src": "491:5:1",
+														"type": ""
+													}
+												],
+												"returnVariables": [
+													{
+														"name": "converted",
+														"nativeSrc": "501:9:1",
+														"nodeType": "YulTypedName",
+														"src": "501:9:1",
+														"type": ""
+													}
+												],
+												"src": "445:127:1"
+											},
+											{
+												"body": {
+													"nativeSrc": "649:72:1",
+													"nodeType": "YulBlock",
+													"src": "649:72:1",
+													"statements": [
+														{
+															"expression": {
+																"arguments": [
+																	{
+																		"name": "pos",
+																		"nativeSrc": "666:3:1",
+																		"nodeType": "YulIdentifier",
+																		"src": "666:3:1"
+																	},
+																	{
+																		"arguments": [
+																			{
+																				"name": "value",
+																				"nativeSrc": "708:5:1",
+																				"nodeType": "YulIdentifier",
+																				"src": "708:5:1"
+																			}
+																		],
+																		"functionName": {
+																			"name": "convert_t_enum$_shirts_$5_to_t_uint8",
+																			"nativeSrc": "671:36:1",
+																			"nodeType": "YulIdentifier",
+																			"src": "671:36:1"
+																		},
+																		"nativeSrc": "671:43:1",
+																		"nodeType": "YulFunctionCall",
+																		"src": "671:43:1"
+																	}
+																],
+																"functionName": {
+																	"name": "mstore",
+																	"nativeSrc": "659:6:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "659:6:1"
+																},
+																"nativeSrc": "659:56:1",
+																"nodeType": "YulFunctionCall",
+																"src": "659:56:1"
+															},
+															"nativeSrc": "659:56:1",
+															"nodeType": "YulExpressionStatement",
+															"src": "659:56:1"
+														}
+													]
+												},
+												"name": "abi_encode_t_enum$_shirts_$5_to_t_uint8_fromStack",
+												"nativeSrc": "578:143:1",
+												"nodeType": "YulFunctionDefinition",
+												"parameters": [
+													{
+														"name": "value",
+														"nativeSrc": "637:5:1",
+														"nodeType": "YulTypedName",
+														"src": "637:5:1",
+														"type": ""
+													},
+													{
+														"name": "pos",
+														"nativeSrc": "644:3:1",
+														"nodeType": "YulTypedName",
+														"src": "644:3:1",
+														"type": ""
+													}
+												],
+												"src": "578:143:1"
+											},
+											{
+												"body": {
+													"nativeSrc": "831:130:1",
+													"nodeType": "YulBlock",
+													"src": "831:130:1",
+													"statements": [
+														{
+															"nativeSrc": "841:26:1",
+															"nodeType": "YulAssignment",
+															"src": "841:26:1",
+															"value": {
+																"arguments": [
+																	{
+																		"name": "headStart",
+																		"nativeSrc": "853:9:1",
+																		"nodeType": "YulIdentifier",
+																		"src": "853:9:1"
+																	},
+																	{
+																		"kind": "number",
+																		"nativeSrc": "864:2:1",
+																		"nodeType": "YulLiteral",
+																		"src": "864:2:1",
+																		"type": "",
+																		"value": "32"
+																	}
+																],
+																"functionName": {
+																	"name": "add",
+																	"nativeSrc": "849:3:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "849:3:1"
+																},
+																"nativeSrc": "849:18:1",
+																"nodeType": "YulFunctionCall",
+																"src": "849:18:1"
+															},
+															"variableNames": [
+																{
+																	"name": "tail",
+																	"nativeSrc": "841:4:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "841:4:1"
+																}
+															]
+														},
+														{
+															"expression": {
+																"arguments": [
+																	{
+																		"name": "value0",
+																		"nativeSrc": "927:6:1",
+																		"nodeType": "YulIdentifier",
+																		"src": "927:6:1"
+																	},
+																	{
+																		"arguments": [
+																			{
+																				"name": "headStart",
+																				"nativeSrc": "940:9:1",
+																				"nodeType": "YulIdentifier",
+																				"src": "940:9:1"
+																			},
+																			{
+																				"kind": "number",
+																				"nativeSrc": "951:1:1",
+																				"nodeType": "YulLiteral",
+																				"src": "951:1:1",
+																				"type": "",
+																				"value": "0"
+																			}
+																		],
+																		"functionName": {
+																			"name": "add",
+																			"nativeSrc": "936:3:1",
+																			"nodeType": "YulIdentifier",
+																			"src": "936:3:1"
+																		},
+																		"nativeSrc": "936:17:1",
+																		"nodeType": "YulFunctionCall",
+																		"src": "936:17:1"
+																	}
+																],
+																"functionName": {
+																	"name": "abi_encode_t_enum$_shirts_$5_to_t_uint8_fromStack",
+																	"nativeSrc": "877:49:1",
+																	"nodeType": "YulIdentifier",
+																	"src": "877:49:1"
+																},
+																"nativeSrc": "877:77:1",
+																"nodeType": "YulFunctionCall",
+																"src": "877:77:1"
+															},
+															"nativeSrc": "877:77:1",
+															"nodeType": "YulExpressionStatement",
+															"src": "877:77:1"
+														}
+													]
+												},
+												"name": "abi_encode_tuple_t_enum$_shirts_$5__to_t_uint8__fromStack_reversed",
+												"nativeSrc": "727:234:1",
+												"nodeType": "YulFunctionDefinition",
+												"parameters": [
+													{
+														"name": "headStart",
+														"nativeSrc": "803:9:1",
+														"nodeType": "YulTypedName",
+														"src": "803:9:1",
+														"type": ""
+													},
+													{
+														"name": "value0",
+														"nativeSrc": "815:6:1",
+														"nodeType": "YulTypedName",
+														"src": "815:6:1",
+														"type": ""
+													}
+												],
+												"returnVariables": [
+													{
+														"name": "tail",
+														"nativeSrc": "826:4:1",
+														"nodeType": "YulTypedName",
+														"src": "826:4:1",
+														"type": ""
+													}
+												],
+												"src": "727:234:1"
+											}
+										]
+									},
+									"contents": "{\n\n    function panic_error_0x21() {\n        mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)\n        mstore(4, 0x21)\n        revert(0, 0x24)\n    }\n\n    function validator_assert_t_enum$_shirts_$5(value) {\n        if iszero(lt(value, 3)) { panic_error_0x21() }\n    }\n\n    function cleanup_t_enum$_shirts_$5(value) -> cleaned {\n        cleaned := value validator_assert_t_enum$_shirts_$5(value)\n    }\n\n    function convert_t_enum$_shirts_$5_to_t_uint8(value) -> converted {\n        converted := cleanup_t_enum$_shirts_$5(value)\n    }\n\n    function abi_encode_t_enum$_shirts_$5_to_t_uint8_fromStack(value, pos) {\n        mstore(pos, convert_t_enum$_shirts_$5_to_t_uint8(value))\n    }\n\n    function abi_encode_tuple_t_enum$_shirts_$5__to_t_uint8__fromStack_reversed(headStart , value0) -> tail {\n        tail := add(headStart, 32)\n\n        abi_encode_t_enum$_shirts_$5_to_t_uint8_fromStack(value0,  add(headStart, 0))\n\n    }\n\n}\n",
+									"id": 1,
+									"language": "Yul",
+									"name": "#utility.yul"
+								}
+							],
+							"immutableReferences": {},
+							"linkReferences": {},
+							"object": "608060405234801561000f575f5ffd5b506004361061003f575f3560e01c806367cb61b6146100435780637e10e9d114610061578063b8ce40e31461006b575b5f5ffd5b61004b610089565b6040516100589190610143565b60405180910390f35b61006961009d565b005b6100736100c8565b6040516100809190610143565b60405180910390f35b5f5f5f9054906101000a900460ff16905090565b60025f5f6101000a81548160ff021916908360028111156100c1576100c06100d0565b5b0217905550565b5f6001905090565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52602160045260245ffd5b6003811061010e5761010d6100d0565b5b50565b5f81905061011e826100fd565b919050565b5f61012d82610111565b9050919050565b61013d81610123565b82525050565b5f6020820190506101565f830184610134565b9291505056fea264697066735822122004cc90dc91b5251c25b46ddf8a8fcfb9ba3df0514c1d8f190f6e4f688e6de56764736f6c634300081e0033",
+							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0xF JUMPI PUSH0 PUSH0 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH2 0x3F JUMPI PUSH0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x67CB61B6 EQ PUSH2 0x43 JUMPI DUP1 PUSH4 0x7E10E9D1 EQ PUSH2 0x61 JUMPI DUP1 PUSH4 0xB8CE40E3 EQ PUSH2 0x6B JUMPI JUMPDEST PUSH0 PUSH0 REVERT JUMPDEST PUSH2 0x4B PUSH2 0x89 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x58 SWAP2 SWAP1 PUSH2 0x143 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x69 PUSH2 0x9D JUMP JUMPDEST STOP JUMPDEST PUSH2 0x73 PUSH2 0xC8 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x80 SWAP2 SWAP1 PUSH2 0x143 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH0 PUSH0 PUSH0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND SWAP1 POP SWAP1 JUMP JUMPDEST PUSH1 0x2 PUSH0 PUSH0 PUSH2 0x100 EXP DUP2 SLOAD DUP2 PUSH1 0xFF MUL NOT AND SWAP1 DUP4 PUSH1 0x2 DUP2 GT ISZERO PUSH2 0xC1 JUMPI PUSH2 0xC0 PUSH2 0xD0 JUMP JUMPDEST JUMPDEST MUL OR SWAP1 SSTORE POP JUMP JUMPDEST PUSH0 PUSH1 0x1 SWAP1 POP SWAP1 JUMP JUMPDEST PUSH32 0x4E487B7100000000000000000000000000000000000000000000000000000000 PUSH0 MSTORE PUSH1 0x21 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH0 REVERT JUMPDEST PUSH1 0x3 DUP2 LT PUSH2 0x10E JUMPI PUSH2 0x10D PUSH2 0xD0 JUMP JUMPDEST JUMPDEST POP JUMP JUMPDEST PUSH0 DUP2 SWAP1 POP PUSH2 0x11E DUP3 PUSH2 0xFD JUMP JUMPDEST SWAP2 SWAP1 POP JUMP JUMPDEST PUSH0 PUSH2 0x12D DUP3 PUSH2 0x111 JUMP JUMPDEST SWAP1 POP SWAP2 SWAP1 POP JUMP JUMPDEST PUSH2 0x13D DUP2 PUSH2 0x123 JUMP JUMPDEST DUP3 MSTORE POP POP JUMP JUMPDEST PUSH0 PUSH1 0x20 DUP3 ADD SWAP1 POP PUSH2 0x156 PUSH0 DUP4 ADD DUP5 PUSH2 0x134 JUMP JUMPDEST SWAP3 SWAP2 POP POP JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 DIV 0xCC SWAP1 0xDC SWAP2 0xB5 0x25 SHR 0x25 0xB4 PUSH14 0xDF8A8FCFB9BA3DF0514C1D8F190F PUSH15 0x4F688E6DE56764736F6C634300081E STOP CALLER ",
+							"sourceMap": "72:357:0:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;259:73;;;:::i;:::-;;;;;;;:::i;:::-;;;;;;;;193:61;;;:::i;:::-;;337:87;;;:::i;:::-;;;;;;;:::i;:::-;;;;;;;;259:73;300:6;321;;;;;;;;;;;314:13;;259:73;:::o;193:61::-;235:12;226:6;;:21;;;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;193:61::o;337:87::-;385:6;176:11;399:20;;337:87;:::o;7:180:1:-;55:77;52:1;45:88;152:4;149:1;142:15;176:4;173:1;166:15;193:113;274:1;267:5;264:12;254:46;;280:18;;:::i;:::-;254:46;193:113;:::o;312:127::-;357:7;386:5;375:16;;392:41;427:5;392:41;:::i;:::-;312:127;;;:::o;445:::-;501:9;534:32;560:5;534:32;:::i;:::-;521:45;;445:127;;;:::o;578:143::-;671:43;708:5;671:43;:::i;:::-;666:3;659:56;578:143;;:::o;727:234::-;826:4;864:2;853:9;849:18;841:26;;877:77;951:1;940:9;936:17;927:6;877:77;:::i;:::-;727:234;;;;:::o"
+						},
+						"gasEstimates": {
+							"creation": {
+								"codeDepositCost": "80400",
+								"executionCost": "127",
+								"totalCost": "80527"
+							},
+							"external": {
+								"getChoice()": "2538",
+								"getDefaultOption()": "448",
+								"setWhite()": "24428"
+							}
+						},
+						"legacyAssembly": {
+							".code": [
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH",
+									"source": 0,
+									"value": "80"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH",
+									"source": 0,
+									"value": "40"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "MSTORE",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "CALLVALUE",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "DUP1",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "ISZERO",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH [tag]",
+									"source": 0,
+									"value": "1"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "JUMPI",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "REVERT",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "tag",
+									"source": 0,
+									"value": "1"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "JUMPDEST",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "POP",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH #[$]",
+									"source": 0,
+									"value": "0000000000000000000000000000000000000000000000000000000000000000"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "DUP1",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH [$]",
+									"source": 0,
+									"value": "0000000000000000000000000000000000000000000000000000000000000000"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "CODECOPY",
+									"source": 0
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 72,
+									"end": 429,
+									"name": "RETURN",
+									"source": 0
+								}
+							],
+							".data": {
+								"0": {
+									".auxdata": "a264697066735822122004cc90dc91b5251c25b46ddf8a8fcfb9ba3df0514c1d8f190f6e4f688e6de56764736f6c634300081e0033",
+									".code": [
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "80"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "CALLVALUE",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "1"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "tag",
+											"source": 0,
+											"value": "1"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "CALLDATASIZE",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "LT",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "2"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "CALLDATALOAD",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "E0"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "SHR",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "67CB61B6"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "EQ",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "3"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "7E10E9D1"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "EQ",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "B8CE40E3"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "EQ",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "5"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "tag",
+											"source": 0,
+											"value": "2"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 72,
+											"end": 429,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "tag",
+											"source": 0,
+											"value": "3"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "6"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "7"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "tag",
+											"source": 0,
+											"value": "6"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "8"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "9"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "tag",
+											"source": 0,
+											"value": "8"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "RETURN",
+											"source": 0
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "tag",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "10"
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "11"
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "tag",
+											"source": 0,
+											"value": "10"
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "STOP",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "tag",
+											"source": 0,
+											"value": "5"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "12"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "13"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "tag",
+											"source": 0,
+											"value": "12"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "14"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "9"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "tag",
+											"source": 0,
+											"value": "14"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "RETURN",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "tag",
+											"source": 0,
+											"value": "7"
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 300,
+											"end": 306,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "DIV",
+											"source": 0
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 321,
+											"end": 327,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 314,
+											"end": 327,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 314,
+											"end": 327,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 259,
+											"end": 332,
+											"jumpType": "[out]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "tag",
+											"source": 0,
+											"value": "11"
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 235,
+											"end": 247,
+											"name": "PUSH",
+											"source": 0,
+											"value": "2"
+										},
+										{
+											"begin": 226,
+											"end": 232,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 226,
+											"end": 232,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "MUL",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "NOT",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "DUP4",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "PUSH",
+											"source": 0,
+											"value": "2"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "GT",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "17"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "18"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "19"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "tag",
+											"source": 0,
+											"value": "18"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "tag",
+											"source": 0,
+											"value": "17"
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "MUL",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "OR",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "SSTORE",
+											"source": 0
+										},
+										{
+											"begin": 226,
+											"end": 247,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 193,
+											"end": 254,
+											"jumpType": "[out]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "tag",
+											"source": 0,
+											"value": "13"
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 385,
+											"end": 391,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 176,
+											"end": 187,
+											"name": "PUSH",
+											"source": 0,
+											"value": "1"
+										},
+										{
+											"begin": 399,
+											"end": 419,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 399,
+											"end": 419,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 337,
+											"end": 424,
+											"jumpType": "[out]",
+											"name": "JUMP",
+											"source": 0
+										},
+										{
+											"begin": 7,
+											"end": 187,
+											"name": "tag",
+											"source": 1,
+											"value": "19"
+										},
+										{
+											"begin": 7,
+											"end": 187,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 55,
+											"end": 132,
+											"name": "PUSH",
+											"source": 1,
+											"value": "4E487B7100000000000000000000000000000000000000000000000000000000"
+										},
+										{
+											"begin": 52,
+											"end": 53,
+											"name": "PUSH",
+											"source": 1,
+											"value": "0"
+										},
+										{
+											"begin": 45,
+											"end": 133,
+											"name": "MSTORE",
+											"source": 1
+										},
+										{
+											"begin": 152,
+											"end": 156,
+											"name": "PUSH",
+											"source": 1,
+											"value": "21"
+										},
+										{
+											"begin": 149,
+											"end": 150,
+											"name": "PUSH",
+											"source": 1,
+											"value": "4"
+										},
+										{
+											"begin": 142,
+											"end": 157,
+											"name": "MSTORE",
+											"source": 1
+										},
+										{
+											"begin": 176,
+											"end": 180,
+											"name": "PUSH",
+											"source": 1,
+											"value": "24"
+										},
+										{
+											"begin": 173,
+											"end": 174,
+											"name": "PUSH",
+											"source": 1,
+											"value": "0"
+										},
+										{
+											"begin": 166,
+											"end": 181,
+											"name": "REVERT",
+											"source": 1
+										},
+										{
+											"begin": 193,
+											"end": 306,
+											"name": "tag",
+											"source": 1,
+											"value": "21"
+										},
+										{
+											"begin": 193,
+											"end": 306,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 274,
+											"end": 275,
+											"name": "PUSH",
+											"source": 1,
+											"value": "3"
+										},
+										{
+											"begin": 267,
+											"end": 272,
+											"name": "DUP2",
+											"source": 1
+										},
+										{
+											"begin": 264,
+											"end": 276,
+											"name": "LT",
+											"source": 1
+										},
+										{
+											"begin": 254,
+											"end": 300,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "28"
+										},
+										{
+											"begin": 254,
+											"end": 300,
+											"name": "JUMPI",
+											"source": 1
+										},
+										{
+											"begin": 280,
+											"end": 298,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "29"
+										},
+										{
+											"begin": 280,
+											"end": 298,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "19"
+										},
+										{
+											"begin": 280,
+											"end": 298,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 280,
+											"end": 298,
+											"name": "tag",
+											"source": 1,
+											"value": "29"
+										},
+										{
+											"begin": 280,
+											"end": 298,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 254,
+											"end": 300,
+											"name": "tag",
+											"source": 1,
+											"value": "28"
+										},
+										{
+											"begin": 254,
+											"end": 300,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 193,
+											"end": 306,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 193,
+											"end": 306,
+											"jumpType": "[out]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 312,
+											"end": 439,
+											"name": "tag",
+											"source": 1,
+											"value": "22"
+										},
+										{
+											"begin": 312,
+											"end": 439,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 357,
+											"end": 364,
+											"name": "PUSH",
+											"source": 1,
+											"value": "0"
+										},
+										{
+											"begin": 386,
+											"end": 391,
+											"name": "DUP2",
+											"source": 1
+										},
+										{
+											"begin": 375,
+											"end": 391,
+											"name": "SWAP1",
+											"source": 1
+										},
+										{
+											"begin": 375,
+											"end": 391,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 392,
+											"end": 433,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "31"
+										},
+										{
+											"begin": 427,
+											"end": 432,
+											"name": "DUP3",
+											"source": 1
+										},
+										{
+											"begin": 392,
+											"end": 433,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "21"
+										},
+										{
+											"begin": 392,
+											"end": 433,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 392,
+											"end": 433,
+											"name": "tag",
+											"source": 1,
+											"value": "31"
+										},
+										{
+											"begin": 392,
+											"end": 433,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 312,
+											"end": 439,
+											"name": "SWAP2",
+											"source": 1
+										},
+										{
+											"begin": 312,
+											"end": 439,
+											"name": "SWAP1",
+											"source": 1
+										},
+										{
+											"begin": 312,
+											"end": 439,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 312,
+											"end": 439,
+											"jumpType": "[out]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 445,
+											"end": 572,
+											"name": "tag",
+											"source": 1,
+											"value": "23"
+										},
+										{
+											"begin": 445,
+											"end": 572,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 501,
+											"end": 510,
+											"name": "PUSH",
+											"source": 1,
+											"value": "0"
+										},
+										{
+											"begin": 534,
+											"end": 566,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "33"
+										},
+										{
+											"begin": 560,
+											"end": 565,
+											"name": "DUP3",
+											"source": 1
+										},
+										{
+											"begin": 534,
+											"end": 566,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "22"
+										},
+										{
+											"begin": 534,
+											"end": 566,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 534,
+											"end": 566,
+											"name": "tag",
+											"source": 1,
+											"value": "33"
+										},
+										{
+											"begin": 534,
+											"end": 566,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 521,
+											"end": 566,
+											"name": "SWAP1",
+											"source": 1
+										},
+										{
+											"begin": 521,
+											"end": 566,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 445,
+											"end": 572,
+											"name": "SWAP2",
+											"source": 1
+										},
+										{
+											"begin": 445,
+											"end": 572,
+											"name": "SWAP1",
+											"source": 1
+										},
+										{
+											"begin": 445,
+											"end": 572,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 445,
+											"end": 572,
+											"jumpType": "[out]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 578,
+											"end": 721,
+											"name": "tag",
+											"source": 1,
+											"value": "24"
+										},
+										{
+											"begin": 578,
+											"end": 721,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 671,
+											"end": 714,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "35"
+										},
+										{
+											"begin": 708,
+											"end": 713,
+											"name": "DUP2",
+											"source": 1
+										},
+										{
+											"begin": 671,
+											"end": 714,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "23"
+										},
+										{
+											"begin": 671,
+											"end": 714,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 671,
+											"end": 714,
+											"name": "tag",
+											"source": 1,
+											"value": "35"
+										},
+										{
+											"begin": 671,
+											"end": 714,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 666,
+											"end": 669,
+											"name": "DUP3",
+											"source": 1
+										},
+										{
+											"begin": 659,
+											"end": 715,
+											"name": "MSTORE",
+											"source": 1
+										},
+										{
+											"begin": 578,
+											"end": 721,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 578,
+											"end": 721,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 578,
+											"end": 721,
+											"jumpType": "[out]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 727,
+											"end": 961,
+											"name": "tag",
+											"source": 1,
+											"value": "9"
+										},
+										{
+											"begin": 727,
+											"end": 961,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 826,
+											"end": 830,
+											"name": "PUSH",
+											"source": 1,
+											"value": "0"
+										},
+										{
+											"begin": 864,
+											"end": 866,
+											"name": "PUSH",
+											"source": 1,
+											"value": "20"
+										},
+										{
+											"begin": 853,
+											"end": 862,
+											"name": "DUP3",
+											"source": 1
+										},
+										{
+											"begin": 849,
+											"end": 867,
+											"name": "ADD",
+											"source": 1
+										},
+										{
+											"begin": 841,
+											"end": 867,
+											"name": "SWAP1",
+											"source": 1
+										},
+										{
+											"begin": 841,
+											"end": 867,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 877,
+											"end": 954,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "37"
+										},
+										{
+											"begin": 951,
+											"end": 952,
+											"name": "PUSH",
+											"source": 1,
+											"value": "0"
+										},
+										{
+											"begin": 940,
+											"end": 949,
+											"name": "DUP4",
+											"source": 1
+										},
+										{
+											"begin": 936,
+											"end": 953,
+											"name": "ADD",
+											"source": 1
+										},
+										{
+											"begin": 927,
+											"end": 933,
+											"name": "DUP5",
+											"source": 1
+										},
+										{
+											"begin": 877,
+											"end": 954,
+											"name": "PUSH [tag]",
+											"source": 1,
+											"value": "24"
+										},
+										{
+											"begin": 877,
+											"end": 954,
+											"jumpType": "[in]",
+											"name": "JUMP",
+											"source": 1
+										},
+										{
+											"begin": 877,
+											"end": 954,
+											"name": "tag",
+											"source": 1,
+											"value": "37"
+										},
+										{
+											"begin": 877,
+											"end": 954,
+											"name": "JUMPDEST",
+											"source": 1
+										},
+										{
+											"begin": 727,
+											"end": 961,
+											"name": "SWAP3",
+											"source": 1
+										},
+										{
+											"begin": 727,
+											"end": 961,
+											"name": "SWAP2",
+											"source": 1
+										},
+										{
+											"begin": 727,
+											"end": 961,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 727,
+											"end": 961,
+											"name": "POP",
+											"source": 1
+										},
+										{
+											"begin": 727,
+											"end": 961,
+											"jumpType": "[out]",
+											"name": "JUMP",
+											"source": 1
+										}
+									]
+								}
+							},
+							"sourceList": [
+								"enum.sol",
+								"#utility.yul"
+							]
+						},
+						"methodIdentifiers": {
+							"getChoice()": "67cb61b6",
+							"getDefaultOption()": "b8ce40e3",
+							"setWhite()": "7e10e9d1"
+						}
+					},
+					"metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"name\":\"getChoice\",\"outputs\":[{\"internalType\":\"enum enumPractice.shirts\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getDefaultOption\",\"outputs\":[{\"internalType\":\"enum enumPractice.shirts\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"setWhite\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"enum.sol\":\"enumPractice\"},\"evmVersion\":\"prague\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":false,\"runs\":200},\"remappings\":[]},\"sources\":{\"enum.sol\":{\"keccak256\":\"0xd692c430642da93a2214df9c6bfbea17d1c45cf7735128da3f8e16fc965a6820\",\"license\":\"GPL-3.0\",\"urls\":[\"bzz-raw://cc8cc686a336e064ec08df9ad66509eced403e5ec84f8c05f4deda1a772e7124\",\"dweb:/ipfs/QmZrdopQmC2qALMb15nLmQHEqnLWk8Qp1H2TGmjS7CG4uU\"]}},\"version\":1}",
+					"storageLayout": {
+						"storage": [
+							{
+								"astId": 8,
+								"contract": "enum.sol:enumPractice",
+								"label": "option",
+								"offset": 0,
+								"slot": "0",
+								"type": "t_enum(shirts)5"
+							}
+						],
+						"types": {
+							"t_enum(shirts)5": {
+								"encoding": "inplace",
+								"label": "enum enumPractice.shirts",
+								"numberOfBytes": "1"
+							}
+						}
+					},
+					"userdoc": {
+						"kind": "user",
+						"methods": {},
+						"version": 1
+					}
+				}
+			}
+		},
+		"sources": {
+			"enum.sol": {
+				"ast": {
+					"absolutePath": "enum.sol",
+					"exportedSymbols": {
+						"enumPractice": [
+							41
+						]
+					},
+					"id": 42,
+					"license": "GPL-3.0",
+					"nodeType": "SourceUnit",
+					"nodes": [
+						{
+							"id": 1,
+							"literals": [
+								"solidity",
+								">=",
+								"0.8",
+								".2",
+								"<",
+								"0.9",
+								".0"
+							],
+							"nodeType": "PragmaDirective",
+							"src": "37:31:0"
+						},
+						{
+							"abstract": false,
+							"baseContracts": [],
+							"canonicalName": "enumPractice",
+							"contractDependencies": [],
+							"contractKind": "contract",
+							"fullyImplemented": true,
+							"id": 41,
+							"linearizedBaseContracts": [
+								41
+							],
+							"name": "enumPractice",
+							"nameLocation": "81:12:0",
+							"nodeType": "ContractDefinition",
+							"nodes": [
+								{
+									"canonicalName": "enumPractice.shirts",
+									"id": 5,
+									"members": [
+										{
+											"id": 2,
+											"name": "Red",
+											"nameLocation": "109:3:0",
+											"nodeType": "EnumValue",
+											"src": "109:3:0"
+										},
+										{
+											"id": 3,
+											"name": "blue",
+											"nameLocation": "113:4:0",
+											"nodeType": "EnumValue",
+											"src": "113:4:0"
+										},
+										{
+											"id": 4,
+											"name": "white",
+											"nameLocation": "118:5:0",
+											"nodeType": "EnumValue",
+											"src": "118:5:0"
+										}
+									],
+									"name": "shirts",
+									"nameLocation": "102:6:0",
+									"nodeType": "EnumDefinition",
+									"src": "97:27:0"
+								},
+								{
+									"constant": false,
+									"id": 8,
+									"mutability": "mutable",
+									"name": "option",
+									"nameLocation": "134:6:0",
+									"nodeType": "VariableDeclaration",
+									"scope": 41,
+									"src": "127:13:0",
+									"stateVariable": true,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_enum$_shirts_$5",
+										"typeString": "enum enumPractice.shirts"
+									},
+									"typeName": {
+										"id": 7,
+										"nodeType": "UserDefinedTypeName",
+										"pathNode": {
+											"id": 6,
+											"name": "shirts",
+											"nameLocations": [
+												"127:6:0"
+											],
+											"nodeType": "IdentifierPath",
+											"referencedDeclaration": 5,
+											"src": "127:6:0"
+										},
+										"referencedDeclaration": 5,
+										"src": "127:6:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_enum$_shirts_$5",
+											"typeString": "enum enumPractice.shirts"
+										}
+									},
+									"visibility": "internal"
+								},
+								{
+									"constant": true,
+									"id": 13,
+									"mutability": "constant",
+									"name": "defaultoption",
+									"nameLocation": "160:13:0",
+									"nodeType": "VariableDeclaration",
+									"scope": 41,
+									"src": "144:43:0",
+									"stateVariable": true,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_enum$_shirts_$5",
+										"typeString": "enum enumPractice.shirts"
+									},
+									"typeName": {
+										"id": 10,
+										"nodeType": "UserDefinedTypeName",
+										"pathNode": {
+											"id": 9,
+											"name": "shirts",
+											"nameLocations": [
+												"144:6:0"
+											],
+											"nodeType": "IdentifierPath",
+											"referencedDeclaration": 5,
+											"src": "144:6:0"
+										},
+										"referencedDeclaration": 5,
+										"src": "144:6:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_enum$_shirts_$5",
+											"typeString": "enum enumPractice.shirts"
+										}
+									},
+									"value": {
+										"expression": {
+											"id": 11,
+											"name": "shirts",
+											"nodeType": "Identifier",
+											"overloadedDeclarations": [],
+											"referencedDeclaration": 5,
+											"src": "176:6:0",
+											"typeDescriptions": {
+												"typeIdentifier": "t_type$_t_enum$_shirts_$5_$",
+												"typeString": "type(enum enumPractice.shirts)"
+											}
+										},
+										"id": 12,
+										"isConstant": false,
+										"isLValue": false,
+										"isPure": true,
+										"lValueRequested": false,
+										"memberLocation": "183:4:0",
+										"memberName": "blue",
+										"nodeType": "MemberAccess",
+										"referencedDeclaration": 3,
+										"src": "176:11:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_enum$_shirts_$5",
+											"typeString": "enum enumPractice.shirts"
+										}
+									},
+									"visibility": "internal"
+								},
+								{
+									"body": {
+										"id": 21,
+										"nodeType": "Block",
+										"src": "219:35:0",
+										"statements": [
+											{
+												"expression": {
+													"id": 19,
+													"isConstant": false,
+													"isLValue": false,
+													"isPure": false,
+													"lValueRequested": false,
+													"leftHandSide": {
+														"id": 16,
+														"name": "option",
+														"nodeType": "Identifier",
+														"overloadedDeclarations": [],
+														"referencedDeclaration": 8,
+														"src": "226:6:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_enum$_shirts_$5",
+															"typeString": "enum enumPractice.shirts"
+														}
+													},
+													"nodeType": "Assignment",
+													"operator": "=",
+													"rightHandSide": {
+														"expression": {
+															"id": 17,
+															"name": "shirts",
+															"nodeType": "Identifier",
+															"overloadedDeclarations": [],
+															"referencedDeclaration": 5,
+															"src": "235:6:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_type$_t_enum$_shirts_$5_$",
+																"typeString": "type(enum enumPractice.shirts)"
+															}
+														},
+														"id": 18,
+														"isConstant": false,
+														"isLValue": false,
+														"isPure": true,
+														"lValueRequested": false,
+														"memberLocation": "242:5:0",
+														"memberName": "white",
+														"nodeType": "MemberAccess",
+														"referencedDeclaration": 4,
+														"src": "235:12:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_enum$_shirts_$5",
+															"typeString": "enum enumPractice.shirts"
+														}
+													},
+													"src": "226:21:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_enum$_shirts_$5",
+														"typeString": "enum enumPractice.shirts"
+													}
+												},
+												"id": 20,
+												"nodeType": "ExpressionStatement",
+												"src": "226:21:0"
+											}
+										]
+									},
+									"functionSelector": "7e10e9d1",
+									"id": 22,
+									"implemented": true,
+									"kind": "function",
+									"modifiers": [],
+									"name": "setWhite",
+									"nameLocation": "202:8:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 14,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "210:2:0"
+									},
+									"returnParameters": {
+										"id": 15,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "219:0:0"
+									},
+									"scope": 41,
+									"src": "193:61:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "public"
+								},
+								{
+									"body": {
+										"id": 30,
+										"nodeType": "Block",
+										"src": "307:25:0",
+										"statements": [
+											{
+												"expression": {
+													"id": 28,
+													"name": "option",
+													"nodeType": "Identifier",
+													"overloadedDeclarations": [],
+													"referencedDeclaration": 8,
+													"src": "321:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_enum$_shirts_$5",
+														"typeString": "enum enumPractice.shirts"
+													}
+												},
+												"functionReturnParameters": 27,
+												"id": 29,
+												"nodeType": "Return",
+												"src": "314:13:0"
+											}
+										]
+									},
+									"functionSelector": "67cb61b6",
+									"id": 31,
+									"implemented": true,
+									"kind": "function",
+									"modifiers": [],
+									"name": "getChoice",
+									"nameLocation": "268:9:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 23,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "277:2:0"
+									},
+									"returnParameters": {
+										"id": 27,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 26,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 31,
+												"src": "300:6:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_enum$_shirts_$5",
+													"typeString": "enum enumPractice.shirts"
+												},
+												"typeName": {
+													"id": 25,
+													"nodeType": "UserDefinedTypeName",
+													"pathNode": {
+														"id": 24,
+														"name": "shirts",
+														"nameLocations": [
+															"300:6:0"
+														],
+														"nodeType": "IdentifierPath",
+														"referencedDeclaration": 5,
+														"src": "300:6:0"
+													},
+													"referencedDeclaration": 5,
+													"src": "300:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_enum$_shirts_$5",
+														"typeString": "enum enumPractice.shirts"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "299:8:0"
+									},
+									"scope": 41,
+									"src": "259:73:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "public"
+								},
+								{
+									"body": {
+										"id": 39,
+										"nodeType": "Block",
+										"src": "392:32:0",
+										"statements": [
+											{
+												"expression": {
+													"id": 37,
+													"name": "defaultoption",
+													"nodeType": "Identifier",
+													"overloadedDeclarations": [],
+													"referencedDeclaration": 13,
+													"src": "406:13:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_enum$_shirts_$5",
+														"typeString": "enum enumPractice.shirts"
+													}
+												},
+												"functionReturnParameters": 36,
+												"id": 38,
+												"nodeType": "Return",
+												"src": "399:20:0"
+											}
+										]
+									},
+									"functionSelector": "b8ce40e3",
+									"id": 40,
+									"implemented": true,
+									"kind": "function",
+									"modifiers": [],
+									"name": "getDefaultOption",
+									"nameLocation": "346:16:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 32,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "362:2:0"
+									},
+									"returnParameters": {
+										"id": 36,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 35,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 40,
+												"src": "385:6:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_enum$_shirts_$5",
+													"typeString": "enum enumPractice.shirts"
+												},
+												"typeName": {
+													"id": 34,
+													"nodeType": "UserDefinedTypeName",
+													"pathNode": {
+														"id": 33,
+														"name": "shirts",
+														"nameLocations": [
+															"385:6:0"
+														],
+														"nodeType": "IdentifierPath",
+														"referencedDeclaration": 5,
+														"src": "385:6:0"
+													},
+													"referencedDeclaration": 5,
+													"src": "385:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_enum$_shirts_$5",
+														"typeString": "enum enumPractice.shirts"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "384:8:0"
+									},
+									"scope": 41,
+									"src": "337:87:0",
+									"stateMutability": "pure",
+									"virtual": false,
+									"visibility": "public"
+								}
+							],
+							"scope": 42,
+							"src": "72:357:0",
+							"usedErrors": [],
+							"usedEvents": []
+						}
+					],
+					"src": "37:392:0"
+				},
+				"id": 0
+			}
+		}
+	}
+}
