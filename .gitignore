@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+
+# Build and artifact outputs
+artifacts/
+build/
+cache/
+coverage/
+typechain/
+typechain-types/
+
+# Local development state
+.states/
+.vscode/
+
+# OS junk files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
